@@ -9,6 +9,7 @@ export function useBinanceSocket(symbol: string) {
 
   useEffect(() => {
     const lower = symbol.toLowerCase();
+    // Use binance.vision — stream.binance.com is often blocked (e.g. India)
     const tradeSocket = new WebSocket(`wss://data-stream.binance.vision/ws/${lower}@aggTrade`);
     const depthSocket = new WebSocket(`wss://data-stream.binance.vision/ws/${lower}@depth@100ms`);
 
