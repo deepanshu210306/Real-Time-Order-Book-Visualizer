@@ -9,8 +9,8 @@ export function useBinanceSocket(symbol: string) {
 
   useEffect(() => {
     const lower = symbol.toLowerCase();
-    const tradeSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${lower}@aggTrade`);
-    const depthSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${lower}@depth@100ms`);
+    const tradeSocket = new WebSocket(`wss://data-stream.binance.vision/ws/${lower}@aggTrade`);
+    const depthSocket = new WebSocket(`wss://data-stream.binance.vision/ws/${lower}@depth@100ms`);
 
     tradeSocket.onopen = () => setConnected(true);
     tradeSocket.onclose = () => setConnected(false);
